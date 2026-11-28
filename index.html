@@ -95,12 +95,7 @@ const PETS = ["Huge Hell Rock", "Huge Cupcake", "Huge Meebo in a Spaceship", "Hu
  "Huge Sun Angelus","Huge Tech Chest Mimic","Huge Cosmic Axolotl","Huge Otter","Huge Cosmic Agony","Huge Arcade Dragon","Huge Pixel M-2 PROTOTYPE","Huge Chill Turtle"];
 const $ = id => document.getElementById(id);
 
-// =============================================
-// USTAWIAJ CENY TUTAJ — bezpośrednio w kodzie!
-// Wpisuj ceny jako tekst, np. "250b", "1.5t", "O/C".
-// Możesz podać tylko te ceny, które chcesz wyświetlać.
-// Brak wpisu oznacza O/C.
-// =============================================
+
 const PRICES = {
   "Huge Dragon": { normal: "30B", golden: "50B", rainbow: "80B" },
   "Huge Dog": { normal: "20b", golden: "40b", rainbow: "60b" },
@@ -154,12 +149,10 @@ const PRICES = {
   "Huge Pixel M-2 PROTOTYPE": { normal: "8b", golden: "13b", rainbow: "18b" },
   "Huge Chill Turtle": { normal: "200m", golden: "O/C", rainbow: "O/C" }
 
-  // Dodawaj kolejne Huge według tego samego wzoru:
-  // "Huge Dragon": { normal: "...", golden: "...", rainbow: "..." },
+
 };
 
-// Rozpoznawane skróty przy sortowaniu: k, m, b, t, qa, qi, sx, sp.
-// Dla niestandardowego zapisu możesz dodać sortNormal: 12345.
+
 function priceNumber(value) {
   if (typeof value === "number") return value;
   if (value === null || value === undefined) return null;
@@ -195,7 +188,7 @@ const cards = PETS.map(name => {
   return { name, el };
 });
 
-// Sortowanie po cenie NORMAL. Pety z O/C zawsze trafiają na koniec.
+
 function sortValue(name) {
   return PRICES[name]?.sortNormal ?? priceNumber(PRICES[name]?.normal);
 }
