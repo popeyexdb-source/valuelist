@@ -162,7 +162,7 @@ window.IMAGE_MAP = {
   "Huge Otter": "images/huge-otter.webp",
    "Huge Cosmic Agony": "images/huge-cosmic-agony.webp", 
    "Huge Arcade Dragon": "images/huge-arcade-dragon.webp",
-   "Huge Pixel M-2 PROTOTYPE": "images/huge-pixel-m-2-prototype.webp"
+   "Huge Pixel M-2 PROTOTYPE": "images/huge-pixel-m-2-prototype.webp",
    "Huge Chill Turtle": "images/huge-chill-turtle.webp"
 
 };
