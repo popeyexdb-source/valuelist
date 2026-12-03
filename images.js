@@ -166,6 +166,6 @@ window.IMAGE_MAP = {
    "Huge Chill Turtle": "images/huge-chill-turtle.webp",
    "Huge Witch Wolf": "images/huge-witch-wolf.webp",
   "Titanic Nightmare Cat": "images/titanic-nightmere-cat.webp",
-  "Titanic Ballon Monkey": "images/titanic-ballon-monkey.webp"
+  "Titanic Ballon Monkey": "titanic-ballon-monkey.webp"
 
 };
