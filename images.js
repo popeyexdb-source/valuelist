@@ -168,6 +168,7 @@ window.IMAGE_MAP = {
   "Titanic Nightmare Cat": "images/titanic-nightmere-cat.webp",
   "Titanic Ballon Monkey": "images/titanic-ballon-monkey.webp",
   "Titanic Pumpkin Cat": "images/titanic-pumpkin-cat.webp",
+  "Titanic Jolly Cat": "images/titanic-jolly-cat.jpg",
   "Huge Pies": "images/huge-cwel.png"
 
 };
