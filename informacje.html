@@ -4,89 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Informacje – X:RETURN Huge Values</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Mountains+of+Christmas:wght@700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#070810;--panel:#101321;--deep:#0b0d17;--line:#23273a;--fg:#f4f5fb;--mute:#8b93ab;--accent:#9d16f5;--gold:#ffb21e;--rain:#d09bff}
+:root{color-scheme:dark;--bg:#050d0a;--panel:#0d1c15;--deep:#08140f;--line:#1f3a2c;--fg:#f6f3ec;--mute:#93a99c;--accent:#d62839;--red:#d62839;--red2:#a3122a;--green:#1f8a4c;--gold:#ffcf4a;--rain:#ff8fa3}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
-.wrap{max-width:956px;margin:0 auto;padding-inline:16px}
-nav{border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+body{margin:0;color:var(--fg);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(ellipse at 20% -10%,rgba(214,40,57,.18),transparent 55%),
+    radial-gradient(ellipse at 90% 10%,rgba(31,138,76,.18),transparent 50%),
+    var(--bg);
+  background-attachment:fixed;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+.wrap{max-width:956px;margin:0 auto;padding-inline:16px;position:relative}
+nav{position:relative;background:linear-gradient(180deg,#0f2419,#08140f);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px 18px}
+.lights{position:absolute;left:0;right:0;bottom:-8px;height:16px;display:flex;justify-content:space-around;overflow:hidden;pointer-events:none}
+.lights::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:#2d3b30}
+.lights i{width:9px;height:13px;border-radius:50% 50% 45% 45%;margin-top:3px;animation:twinkle 1.6s ease-in-out infinite}
+.lights i:nth-child(4n+1){background:var(--red);box-shadow:0 0 10px var(--red)}
+.lights i:nth-child(4n+2){background:var(--gold);box-shadow:0 0 10px var(--gold);animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#3fd17a;box-shadow:0 0 10px #3fd17a;animation-delay:.8s}
+.lights i:nth-child(4n){background:#5bc8ff;box-shadow:0 0 10px #5bc8ff;animation-delay:1.2s}
+@keyframes twinkle{50%{opacity:.35;box-shadow:none}}
 .logo,h1,h2,h3{font-family:Outfit,system-ui,sans-serif}
-.logo{font-weight:800}
-nav a{color:#c9cde0;text-decoration:none;font-weight:600;font-size:12px;margin-inline:8px}
-button{font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;color:#c9cde0;background:transparent;border:0;border-radius:8px;padding:7px 12px;cursor:pointer}
-#share{background:#161925;border:1px solid #33384c}
-:focus-visible{outline:2px solid var(--rain);outline-offset:2px}
-.hero{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
-h1{margin:0;font-size:clamp(28px,6vw,38px);line-height:1.1;background:linear-gradient(90deg,#fff 20%,#d9c4ff 55%,#69c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:6px 0 0}
-.stats{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--deep)}
-.stats div{padding:10px 24px;min-width:110px}
-.stats div+div{border-left:1px solid var(--line)}
-.stats small{display:block;color:var(--mute);font-size:9px;font-weight:700;letter-spacing:.05em}
-.stats b{font:700 22px "JetBrains Mono",monospace}
-.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
-#q{flex:1 1 280px;max-width:432px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--fg);padding:8px 14px;font:inherit}
-.sort{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px}
-.sort button{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;white-space:nowrap;transition:background .15s,color .15s}
-.sort button:hover{background:#1b1f31;color:#fff}
-.sort button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 2px 12px rgba(157,22,245,.45)}
-.sort button:focus-visible{outline:2px solid #fff;outline-offset:1px}
-.sort svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#count{color:var(--mute);font-size:11px;margin:10px 0}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-article{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
-article:hover{border-color:#6b4a99;transform:translateY(-2px)}
-.pic{height:145px;display:grid;place-items:center;background:radial-gradient(circle,#10192a,var(--deep) 75%)}
-.pic img{width:118px;height:118px;object-fit:contain}
-.pic span{color:var(--mute);font-size:11px}
-h3{flex:1;margin:0;padding:14px 12px;font-size:14px;line-height:1.3;text-transform:lowercase;border-block:1px solid var(--line)}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep)}
-.prices div{text-align:center;padding:9px 2px}
-.prices div+div{border-left:1px solid var(--line)}
-.prices small{display:block;font-size:9px;font-weight:700}
-.prices b{font:700 13px "JetBrains Mono",monospace}
-.price-field{width:calc(100% - 8px);min-width:0;margin-top:5px;padding:5px 2px;border:1px solid var(--line);border-radius:5px;background:#080a12;color:var(--fg);font:600 11px "JetBrains Mono",monospace;text-align:center}
-.price-field:focus{outline:2px solid var(--rain);outline-offset:1px}
-.g{color:var(--gold)}.r{color:var(--rain)}
-#empty{text-align:center;color:var(--mute);padding:40px}
-section{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.logo{font-weight:800;letter-spacing:.02em}
+.logo span{color:var(--red)}
+nav a{color:#d9e4dc;text-decoration:none;font-weight:600;font-size:12px;margin-inline:8px}
+nav a:hover,nav a[aria-current=page]{color:var(--gold)}
+button{font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;color:#d9e4dc;background:transparent;border:0;border-radius:8px;padding:7px 12px;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{position:relative;margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#132a1e,#0d1c15 60%,#1a0f14);border:1px solid var(--line);border-radius:14px;padding:30px 24px 24px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(135deg,var(--red) 0 12px,#fff 12px 24px)}
+.hero::after{content:"🎄";position:absolute;right:-14px;bottom:-26px;font-size:120px;opacity:.12;pointer-events:none}
+h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.1;background:linear-gradient(90deg,#fff 15%,var(--gold) 50%,#ff6b7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;font-family:"Mountains of Christmas",cursive;font-size:22px;color:var(--gold)}
+section{position:relative;margin-top:36px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:20px 24px}
 section h2{margin:0 0 6px;font-size:20px}
-section p{margin:0;color:#c9cde0}
-footer{color:var(--mute);font-size:11px;padding-block:24px}
-footer a{color:inherit}
-@media (max-width:480px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prices b{font-size:12px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-nav a[aria-current=page]{color:var(--rain)}
+section h2::before{content:"🎁 "}
 .list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.list li{display:flex;align-items:center;gap:12px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.list li{position:relative;display:flex;align-items:center;gap:12px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+.list li:hover{border-color:var(--gold);box-shadow:0 4px 18px rgba(255,207,74,.12)}
 .name{flex:1;min-width:0}
 .name b{display:block;font:700 14px "JetBrains Mono",monospace}
 .name span{color:var(--mute);font-size:12px}
-.copy{background:#161925;border:1px solid #33384c;white-space:nowrap}
-.copy:hover{background:var(--accent);color:#fff}
-.chance img{width:56px;height:56px;object-fit:contain;flex:none}
+.copy{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff;border:1px solid #ff5a6b;white-space:nowrap;box-shadow:0 2px 10px rgba(214,40,57,.35)}
+.copy:hover{background:#e63347}
+.chance img{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
 .chance .name b{font-family:Outfit,system-ui,sans-serif;font-size:15px}
 .odds{font:700 18px "JetBrains Mono",monospace;color:var(--gold);white-space:nowrap}
+footer{color:var(--mute);font-size:11px;padding-block:24px}
+footer a{color:var(--gold)}
+footer .xmas{display:block;margin-top:6px;font-family:"Mountains of Christmas",cursive;font-size:16px;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}#snow{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><span class="logo">X:RETURN HUGE VALUES</span><div><a href="index.html#lista">Lista Huge</a><a href="index.html#zasady">Zasady wyceny</a><a href="informacje.html" aria-current="page">Informacje</a></div></div></nav>
+<canvas id="snow" aria-hidden="true"></canvas>
+<nav><div class="wrap"><span class="logo">🎅 X:RETURN <span>HUGE</span> VALUES</span><div><a href="index.html#lista">Lista Huge</a><a href="index.html#zasady">Zasady wyceny</a><a href="informacje.html" aria-current="page">Informacje</a></div></div>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></nav>
 <main class="wrap">
-<header class="hero"><div><h1>INFORMACJE</h1><p>Kody i szanse na Huge</p></div></header>
+<header class="hero"><div><h1>INFORMACJE</h1><p>❄ Kody i szanse na Huge ❄</p></div></header>
 <section id="kody"><h2>Kody</h2>
 <ul class="list">
-<li><div class="name"><b>start</b><span>50m gems</span></div><button type="button" class="copy" data-code="start" aria-label="Kopiuj kod start">Kopiuj</button></li>
-<li><div class="name"><b>Christmas</b><span> gold Mrs. Claws</span></div><button type="button" class="copy" data-code="Christmas" aria-label="Kopiuj kod Christmas">Kopiuj</button></li>
+<li><div class="name"><b>Release</b><span>gems and pet</span></div><button type="button" class="copy" data-code="Release" aria-label="Kopiuj kod Release">Kopiuj</button></li>
 </ul></section>
 <section id="szanse"><h2>Huge Chances</h2>
 <ul class="list">
 <li class="chance" data-pet="Huge Pumpkin Cat"><div class="name"><b>Huge Pumpkin Cat</b></div><span class="odds">1/25k</span></li>
 <li class="chance" data-pet="Huge Witch Wolf"><div class="name"><b>Huge Witch Wolf</b></div><span class="odds">1/50k</span></li>
 </ul></section>
-<footer><a href="index.html">← Wróć do listy Huge</a></footer>
+<footer><a href="index.html">← Wróć do listy Huge</a><span class="xmas">🎄 Wesołych Świąt i udanych tradów! 🎄</span></footer>
 </main>
 <script src="images.js"></script>
 <script>
@@ -103,6 +92,34 @@ document.querySelectorAll(".copy").forEach(b => b.onclick = async () => {
   catch { b.textContent = "Skopiuj ręcznie"; }
   setTimeout(() => b.textContent = "Kopiuj", 2000);
 });
+
+/* ❄ padający śnieg */
+(function snow(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("snow"), ctx = c.getContext("2d");
+  let w, h, flakes = [];
+  function resize(){
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    const n = Math.min(120, Math.round(w * h / 14000));
+    flakes = Array.from({length:n}, () => ({
+      x: Math.random()*w, y: Math.random()*h,
+      r: Math.random()*2.2 + .6, s: Math.random()*.6 + .3,
+      d: Math.random()*Math.PI*2, o: Math.random()*.5 + .35
+    }));
+  }
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    for (const f of flakes){
+      f.d += .01; f.y += f.s; f.x += Math.sin(f.d) * .4;
+      if (f.y > h + 5){ f.y = -5; f.x = Math.random()*w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize", resize);
+  resize(); tick();
+})();
 </script>
 </body>
 </html>
